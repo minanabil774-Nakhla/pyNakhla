@@ -6,7 +6,7 @@ The repository holds two pyRevit extensions. Each adds its own ribbon tab:
 
 | Extension | Tab | Main use |
 |---|---|---|
-| `pyNakhla.extension` | pyNakhla | Duplication, linked elements, run parameters, find and replace, alignment |
+| `pyNakhla I.extension` | pyNakhla | Duplication, linked elements, run parameters, find and replace, alignment |
 | `pyNakhla II.extension` | pyNakhla II | Selection and MEP editing, annotation and view automation, circuiting and load schedules |
 
 All tools at a glance: [mind map](pynakhla_mind_map.png) ([SVG version](pynakhla_mind_map.svg)).
@@ -42,7 +42,7 @@ All tools at a glance: [mind map](pynakhla_mind_map.png) ([SVG version](pynakhla
 
 ## Install and update
 
-1. Put `pyNakhla.extension` and `pyNakhla II.extension` inside one parent folder.
+1. Put `pyNakhla I.extension` and `pyNakhla II.extension` inside one parent folder.
 2. In pyRevit **Settings**, add the **parent** folder (not the `.extension` folders) to the custom extension directories.
 3. Save the settings and reload pyRevit.
 
