@@ -6,8 +6,8 @@ The repository holds two pyRevit extensions. Each adds its own ribbon tab:
 
 | Extension | Tab | Main use |
 |---|---|---|
-| `pyNakhla.extension` | pyNakhla | Duplication, linked elements, run parameters, project to project copy, find and replace, alignment |
-| `pyNakhla II.extension` | pyNakhla II | Selection and MEP editing, annotation and view automation, cable tray routing, circuiting and load schedules, clash checks |
+| `pyNakhla.extension` | pyNakhla | Duplication, linked elements, run parameters, find and replace, alignment |
+| `pyNakhla II.extension` | pyNakhla II | Selection and MEP editing, annotation and view automation, circuiting and load schedules |
 
 All tools at a glance: [mind map](pynakhla_mind_map.png) ([SVG version](pynakhla_mind_map.svg)).
 
@@ -23,16 +23,13 @@ All tools at a glance: [mind map](pynakhla_mind_map.png) ([SVG version](pynakhla
   - [3. Selection - Linked Elements Panel](#3-selection---linked-elements-panel)
   - [4. Utility - Quality of Life Panel](#4-utility---quality-of-life-panel)
   - [5. Conduits Panel](#5-conduits-panel)
-  - [6. Project to project Panel](#6-project-to-project-panel)
-  - [7. Excel Manipulation Panel](#7-excel-manipulation-panel)
-  - [8. Align Panel](#8-align-panel)
+  - [6. Excel Manipulation Panel](#6-excel-manipulation-panel)
+  - [7. Align Panel](#7-align-panel)
 - [pyNakhla II tab](#pynakhla-ii-tab)
   - [1. Developer Info Panel](#1-developer-info-panel-1)
   - [2. multi-tools Panel](#2-multi-tools-panel)
   - [3. Automation Panel](#3-automation-panel)
-  - [4. Cable Tray Panel](#4-cable-tray-panel)
-  - [5. circuiting Panel](#5-circuiting-panel)
-  - [6. Clashes Panel](#6-clashes-panel)
+  - [4. circuiting Panel](#4-circuiting-panel)
 - [Shift-Click options](#shift-click-options)
 
 ---
@@ -40,8 +37,7 @@ All tools at a glance: [mind map](pynakhla_mind_map.png) ([SVG version](pynakhla
 ## Requirements
 
 - Autodesk Revit with [pyRevit](https://github.com/pyrevitlabs/pyRevit) installed.
-- Revit 2023 or newer for most tools. Exceptions:
-  - **Copy Elements Between Projects** needs Revit 2026.
+- Revit 2023 or newer for most tools. Exception:
   - **Load Schedule Manager** works on Revit 2024, 2025 and 2026; other versions are untested. Its Excel export needs pyRevit's CPython engine.
 
 ## Install and update
@@ -188,48 +184,22 @@ To update, replace the files in the two extension folders and reload pyRevit. Re
   1. In a project, select spot elevations or spot coordinates. In a tag family, *(optional)* select the labels to resize; with nothing selected, all labels are used.
   2. Click **Create Tag Size** and enter one or more sizes in mm, separated by commas (e.g. `2, 2.5, 3.5`).
 
-### Clash & Routing
+### Clash & Schedules
 
 #### Import Clash Markers
-* **Folder**: `Clash & Routing.stack/clash Sphere.pushbutton`
+* **Folder**: `Clash & Schedules.stack/clash Sphere.pushbutton`
 * **Function**: Reads a Navisworks Clash Detective XML report and places a sphere marker (Generic Model) at each clash point. Clashes that already have a marker are skipped.
 * **Workflow**:
   1. Click **Import Clash Markers** and choose the XML file.
   2. Filter the clashes by status or name.
   3. Place the markers and read the summary report.
 
-#### Route Replicator
-* **Folder**: `Clash & Routing.stack/Route Replicator.pushbutton`
-* **Function**: Uses an existing conduit route as a path and repeats another system along it (cable trays, busways, conduit banks or ducts).
-* **Workflow**:
-  1. Select the source conduits that form the path.
-  2. Select the sample elements, then one of them as the reference member.
-  3. Set the options and click **Run**.
-
-### Schedules & Data
-
-#### Map Spaces
-* **Folder**: `Schedules & Data.stack/Map Spaces.pushbutton`
-* **Function**: Finds which space of a linked model each host element is in and writes the space to a parameter. Elements above a space (e.g. in the ceiling void) take the space directly below, up to 3 m and never through another floor.
-* **Workflow**:
-  1. *(Optional)* Select elements to limit the run. With nothing selected, all elements of the chosen categories are used.
-  2. Click **Map Spaces**, then select the linked model with the spaces and, if asked, its phase.
-  3. Select the categories to process.
-  4. Enter the name of the target parameter. A list of updated elements is shown.
-
 #### Schedule Builder
-* **Folder**: `Schedules & Data.stack/Schedule Builder.pushbutton`
+* **Folder**: `Clash & Schedules.stack/Schedule Builder.pushbutton`
 * **Function**: Creates and edits Revit schedules in one window: fields, filters, sorting and grouping, formatting, appearance and reusable presets.
 * **Workflow**:
   1. Click **Schedule Builder** and create a schedule or choose an existing one.
   2. Set the fields, filters and formatting, then apply.
-
-#### Weld Counter
-* **Folder**: `Schedules & Data.stack/Weld Counter.pushbutton`
-* **Function**: Counts the connection welds and stock-length welds of a connected piping network, updates the `Joint Weld Count` parameter and creates a report (pyRevit and CSV).
-* **Workflow**:
-  1. Select one or more pipes of the network and click **Weld Counter**.
-  2. Read the report.
 
 ---
 
@@ -258,49 +228,7 @@ To update, replace the files in the two extension folders and reload pyRevit. Re
 
 ---
 
-## 6. Project to project Panel
-
-For every tool except **Copy Elements Between Projects**: open both projects, make the **target** project active, click the tool and select the **source** project.
-
-#### Copy Sheets with Views
-* **Folder**: `Project.stack/Copy Sheets with Views from another project.pushbutton`
-* **Function**: Copies sheets with their placed views, legends and schedules at the original positions. View filters, view templates (matched by name), sheet parameters and title blocks are transferred too.
-* **Workflow**:
-  1. Select the source project.
-  2. Select the sheets to copy.
-
-#### Copy Views from Project
-* **Folder**: `Project.stack/copy views from project.pushbutton`
-* **Function**: Copies model views, drafting views, legends and schedules, with view range, templates, filters and 2D annotations.
-* **Workflow**:
-  1. Select the source project.
-  2. Select the views to copy.
-
-#### Copy Worksets from Project
-* **Folder**: `Project.stack/Copy Worksets.pushbutton`
-* **Function**: Copies user worksets into the active project, which must be workshared.
-* **Workflow**:
-  1. Select the source project.
-  2. Select the worksets to copy.
-
-#### Copy Elements Between Projects
-* **Folder**: `project2.stack/Copy Elements Between Projects.pushbutton`
-* **Function**: Copies model elements from one open project to another using a reference point in each. Compatible worksets and instance parameters are kept. Needs Revit 2026.
-* **Workflow**:
-  1. In the source project, click the tool, then select the elements and a source point.
-  2. Switch to the target project, click the tool again and pick the target point.
-
-#### Copy Filters from Project
-* **Folder**: `project2.stack/Copy Filters.pushbutton`
-* **Function**: Copies view filters (rule-based and selection filters) into the active project.
-* **Workflow**:
-  1. Select the source project.
-  2. Select the filters to copy.
-  3. If a filter already exists, choose **Overwrite**, **Skip** or **Duplicate**.
-
----
-
-## 7. Excel Manipulation Panel
+## 6. Excel Manipulation Panel
 
 Edit values in bulk inside Revit, without exporting to Excel.
 
@@ -346,7 +274,7 @@ Edit values in bulk inside Revit, without exporting to Excel.
 
 ---
 
-## 8. Align Panel
+## 7. Align Panel
 
 #### Align Center X / Align Center Y / Align Center Z
 * **Folder**: `Align Elements.stack/Align Center X.pushbutton`, `Align Center Y.pushbutton`, `Align Center Z.pushbutton`
@@ -540,19 +468,7 @@ The same **Mina Nabil** contact button as on the pyNakhla tab.
 
 ---
 
-## 4. Cable Tray Panel
-
-#### 3D Tray Router
-* **Folder**: `3D Tray Router.pushbutton`
-* **Function**: Routes cable trays in 3D and adds the bends from the tray type's fittings. A bend Revit can't build is left as a gap and listed in the report.
-* **Workflow**:
-  1. Click **3D Tray Router**. The panel stays open beside Revit.
-  2. Pick points in a 3D view or plan, or type each segment as length, plan angle and rise.
-  3. Check the report. Every action is one Undo step.
-
----
-
-## 5. circuiting Panel
+## 4. circuiting Panel
 
 #### Auto Number
 * **Folder**: `Auto Number.pushbutton`
@@ -591,23 +507,6 @@ The same **Mina Nabil** contact button as on the pyNakhla tab.
   3. *(Optional)* Remove panels from the diagram (the model does not change) or choose another style.
   4. **Draw in Revit** makes or updates a drafting view. **PDF** exports the diagram.
   5. **Shift-Click** for settings and the self-test.
-
----
-
-## 6. Clashes Panel
-
-#### Interference Check
-* **Folder**: `stack1.stack/interferance check.pushbutton`
-* **Function**: Checks whether the selected elements sit on a wall in a linked architectural model. Reports *Touching*, *Inside wall* or *No contact*, with the gap in mm and the nearest wall.
-* **Workflow**:
-  1. Select the elements and click **Interference Check**.
-
-#### Replace FaceBased
-* **Folder**: `stack1.stack/Replace FaceBased.pushbutton`
-* **Function**: Replaces the selected fixtures with their face-based version on the wall or column they sit on (host or linked). Matching parameters, workset and circuit are kept. A fixture is deleted only if its replacement passes the checks.
-* **Workflow**:
-  1. Load the face-based family. Its name must be the original name plus ` (Face Based)`.
-  2. Select the fixtures, click **Replace FaceBased** and read the report.
 
 ---
 

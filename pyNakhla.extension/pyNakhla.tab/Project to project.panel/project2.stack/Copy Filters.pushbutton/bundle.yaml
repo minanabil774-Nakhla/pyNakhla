@@ -1,5 +1,0 @@
-﻿title: Copy Filters
-tooltip: >-
-  Copies view filters (ParameterFilterElement and SelectionFilterElement)
-  from another open Revit project into the active project.
-  Supports conflict handling (overwrite, skip, or duplicate).
