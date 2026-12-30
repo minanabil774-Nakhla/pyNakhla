@@ -4,6 +4,7 @@ Pure Python (IronPython 2.7 / CPython 3)."""
 import json
 import os
 
+import ls_json
 import ls_paths as P
 
 DIV_TYPES = ["PWR", "LTG", "WH", "MO", "AC", "CCU"]
@@ -73,8 +74,7 @@ def save(s):
     d = os.path.dirname(p)
     if not os.path.isdir(d):
         os.makedirs(d)
-    with open(p, "w") as f:
-        json.dump(s, f, indent=1)
+    ls_json.save(p, s)
 
 
 def guess_div_type(load_class):

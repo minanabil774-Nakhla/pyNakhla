@@ -9,7 +9,6 @@ checks     regulation and company rules (ls_checks)
 export     runs the hidden 'Load Schedule Export' command (CPython) - from the window's ExternalEvent
 Every Revit change happens in the caller's Transaction unless noted.
 """
-import json
 import os
 
 from Autodesk.Revit.DB import FilteredElementCollector, BuiltInParameter
@@ -21,6 +20,7 @@ import ls_blocks as BL
 import ls_calc as C
 import ls_checks as CK
 import ls_engine as E
+import ls_json
 import ls_layouts_imp as IMP
 import ls_params as PRM
 import ls_points as PTS
@@ -142,8 +142,7 @@ def save_snapshot(doc, boards, roots, T, st):
     p = S.snapshot_path(doc.Title)
     if not os.path.isdir(os.path.dirname(p)):
         os.makedirs(os.path.dirname(p))
-    with open(p, "w") as f:
-        json.dump(snap, f, indent=1)
+    ls_json.save(p, snap)
     return p
 
 
