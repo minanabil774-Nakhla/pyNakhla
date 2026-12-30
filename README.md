@@ -6,7 +6,7 @@ The repository holds two pyRevit extensions. Each adds its own ribbon tab:
 
 | Extension | Tab | Main use |
 |---|---|---|
-| `pyNakhla I.extension` | pyNakhla | Duplication, linked elements, run parameters, find and replace, alignment |
+| `pyNakhla I.extension` | pyNakhla I | Duplication, linked elements, run parameters, find and replace, alignment |
 | `pyNakhla II.extension` | pyNakhla II | Selection and MEP editing, annotation and view automation, circuiting and load schedules |
 
 All tools at a glance: [mind map](pynakhla_mind_map.png) ([SVG version](pynakhla_mind_map.svg)).
@@ -17,7 +17,7 @@ All tools at a glance: [mind map](pynakhla_mind_map.png) ([SVG version](pynakhla
 
 - [Requirements](#requirements)
 - [Install and update](#install-and-update)
-- [pyNakhla tab](#pynakhla-tab)
+- [pyNakhla I tab](#pynakhla-i-tab)
   - [1. Developer Info Panel](#1-developer-info-panel)
   - [2. Copying - Duplication Tools Panel](#2-copying---duplication-tools-panel)
   - [3. Selection - Linked Elements Panel](#3-selection---linked-elements-panel)
@@ -50,7 +50,7 @@ To update, replace the files in the two extension folders and reload pyRevit. Re
 
 ---
 
-# pyNakhla tab
+# pyNakhla I tab
 
 ## 1. Developer Info Panel
 
@@ -303,7 +303,7 @@ Edit values in bulk inside Revit, without exporting to Excel.
 
 ## 1. Developer Info Panel
 
-The same **Mina Nabil** contact button as on the pyNakhla tab.
+The same **Mina Nabil** contact button as on the pyNakhla I tab.
 
 ---
 
@@ -516,10 +516,10 @@ Hold Shift while clicking these buttons:
 
 | Tab | Tool | Shift-Click |
 |---|---|---|
-| pyNakhla | Linked Selection Box | Section box offset |
-| pyNakhla | Get Conduit Run Length | Clipboard format |
-| pyNakhla | Sync Views 2 | Reference points |
-| pyNakhla | Tag Clash Detector | Settings, report only, restore colours |
+| pyNakhla I | Linked Selection Box | Section box offset |
+| pyNakhla I | Get Conduit Run Length | Clipboard format |
+| pyNakhla I | Sync Views 2 | Reference points |
+| pyNakhla I | Tag Clash Detector | Settings, report only, restore colours |
 | pyNakhla II | Auto Tag Arrange | Settings |
 | pyNakhla II | Copy Crops | Settings |
 | pyNakhla II | Auto Dimension | Settings |
