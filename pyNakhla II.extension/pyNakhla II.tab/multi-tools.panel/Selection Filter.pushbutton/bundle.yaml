@@ -1,0 +1,14 @@
+title: "Selection\nFilter"
+tooltip: |
+  Filter elements by category, family / type and parameter rules.
+  Look in the current selection, the active view, the whole model, or
+  "like the selection" (same categories, selected types start ticked).
+  Parameter rules: equals, contains, begins / ends with, greater / less than,
+  has a value / has no value - joined by AND or OR. Live match count.
+  Stays open beside Revit: "Follow Revit selection" reloads when you select
+  other elements; "Dynamic selection" selects the matches after every change.
+  Select, Add to selection, Isolate or Hide (temporary) the result.
+author: Mina Nabil Nakhla
+min_revit_version: 2023
+engine:
+  persistent: true

@@ -1,0 +1,10 @@
+title: "Copy\nView V/G"
+tooltip: |
+  Copy Visibility/Graphics from the ACTIVE view to the views and view
+  templates you choose: category visibility and overrides, filters (with order and
+  enabled state), workset visibility, Revit link settings and the view
+  display (detail level, visual style, discipline, parts).
+  Views locked by a template can have it removed or be skipped.
+  One Undo reverts everything.
+author: Mina Nabil Nakhla
+min_revit_version: 2023

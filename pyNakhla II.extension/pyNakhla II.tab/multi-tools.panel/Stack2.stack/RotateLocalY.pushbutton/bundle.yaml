@@ -1,0 +1,6 @@
+title: "Rotate Local\nY"
+tooltip: |
+  Rotate each selected element about its own local Y axis.
+  Enter an angle in degrees. Connected MEP elements are skipped.
+context: doc-project
+min_revit_version: 2023

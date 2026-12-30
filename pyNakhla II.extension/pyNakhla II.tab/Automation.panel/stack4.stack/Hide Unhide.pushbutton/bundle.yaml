@@ -1,0 +1,9 @@
+title: "Hide /\nUnhide"
+tooltip: |
+  Hide or unhide the selected elements in several views at once.
+  Select elements (or pick after clicking), choose Hide or Unhide,
+  then tick the views. The active view is ticked by default.
+  Uses permanent Hide in View, so Reveal Hidden Elements shows them.
+  One Undo reverts everything.
+author: Mina Nabil Nakhla
+min_revit_version: 2023

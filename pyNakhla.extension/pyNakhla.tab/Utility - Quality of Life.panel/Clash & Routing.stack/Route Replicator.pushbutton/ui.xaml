@@ -1,0 +1,55 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Route Replicator Options" 
+        Height="340" Width="420"
+        WindowStartupLocation="CenterScreen"
+        Background="#1e1e1e"
+        Foreground="#ffffff"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        FontFamily="Segoe UI">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="Route Replicator" FontSize="18" FontWeight="Bold" Foreground="#32c5ff"/>
+            <TextBlock Text="Generate a compound system along the centerline of the selected route." FontSize="11" Foreground="#888888" Margin="0,3,0,0"/>
+        </StackPanel>
+        
+        <!-- Options Panel -->
+        <StackPanel Grid.Row="1">
+            <!-- Geometry & Fitting Options -->
+            <Border Background="#252526" BorderThickness="1" BorderBrush="#3f3f46" Padding="12" CornerRadius="4" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="ROUTING OPTIONS" FontWeight="Bold" Foreground="#888888" Margin="0,0,0,8" FontSize="10"/>
+                    <CheckBox Name="ChkOptimize" Content="Optimize Geometry (Merge collinear segments)" IsChecked="True" Foreground="#ffffff" Margin="0,4" FontSize="12"/>
+                    <CheckBox Name="ChkFittings" Content="Create Fittings If Available" IsChecked="True" Foreground="#ffffff" Margin="0,4" FontSize="12"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Source Handling Options -->
+            <Border Background="#252526" BorderThickness="1" BorderBrush="#3f3f46" Padding="12" CornerRadius="4">
+                <StackPanel>
+                    <TextBlock Text="SOURCE ROUTE HANDLING" FontWeight="Bold" Foreground="#888888" Margin="0,0,0,8" FontSize="10"/>
+                    <CheckBox Name="ChkDeleteSource" Content="Delete Source Route after replication" IsChecked="False" Foreground="#ffffff" Margin="0,4" FontSize="12"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+        
+        <!-- Action Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Name="BtnRun" Content="Run Replication" Width="120" Height="28" 
+                    Background="#007acc" Foreground="#ffffff" FontWeight="SemiBold" FontSize="12"
+                    BorderThickness="0" Click="run_click" Margin="0,0,10,0"/>
+            <Button Name="BtnCancel" Content="Cancel" Width="90" Height="28" 
+                    Background="#3e3e42" Foreground="#ffffff" FontSize="12"
+                    BorderThickness="0" Click="cancel_click"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,44 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="pyNakhla - Panels to hide" Width="640" Height="600" MinWidth="460" MinHeight="340"
+        WindowStartupLocation="CenterScreen" ShowInTaskbar="False" ResizeMode="CanResizeWithGrip"
+        Background="#FF1B2129" Foreground="#FFE7ECF2" FontFamily="Segoe UI" FontSize="12.5"
+        UseLayoutRounding="True">
+    <Window.Resources>
+        <!--STYLES-->
+    </Window.Resources>
+    <DockPanel Margin="12">
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Margin="0,0,0,8"
+                   Text="Ticked panels are left out of Power to Panel: not suggested and not in the lists. Nothing changes in the model. Saved for this model only."/>
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <TextBlock Text="Search" Style="{StaticResource Hint}" Margin="0,0,8,0"/>
+            <TextBox x:Name="search_tb"/>
+        </DockPanel>
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+            <Button x:Name="save_btn" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Save" Margin="0"/>
+            <Button x:Name="cancel_btn" DockPanel.Dock="Right" Content="Cancel" IsCancel="True"/>
+            <TextBlock x:Name="count_tb" VerticalAlignment="Center" FontWeight="SemiBold"/>
+        </DockPanel>
+        <WrapPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <Button x:Name="hide_btn" Content="Hide highlighted"/>
+            <Button x:Name="show_btn" Content="Show highlighted"/>
+            <Button x:Name="show_all_btn" Content="Show all"/>
+            <TextBlock Style="{StaticResource Hint}" Text="Shift or Ctrl + click highlights several rows"/>
+        </WrapPanel>
+        <DataGrid x:Name="grid">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Hide" Width="50" SortMemberPath="Hidden">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox HorizontalAlignment="Center"
+                                      IsChecked="{Binding Hidden, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Panel" Binding="{Binding Name, Mode=OneWay}" ElementStyle="{StaticResource Cell}" IsReadOnly="True" Width="*"/>
+                <DataGridTextColumn Header="Level" Binding="{Binding Level, Mode=OneWay}" ElementStyle="{StaticResource Cell}" IsReadOnly="True" Width="150"/>
+                <DataGridTextColumn Header="Distribution system" Binding="{Binding System, Mode=OneWay}" ElementStyle="{StaticResource Cell}" IsReadOnly="True" Width="170"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

@@ -1,0 +1,7 @@
+title: "Disconnect\nElements"
+tooltip: |
+  Disconnect physical MEP connectors while retaining placement.
+  Choose all connections of selected elements, or selected-to-selected only.
+  Keeps existing elements and fittings. No distance tolerance is needed.
+context: doc-project
+min_revit_version: 2023

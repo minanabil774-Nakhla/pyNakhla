@@ -1,0 +1,9 @@
+title: "Crop by\nPoints"
+tooltip: |
+  Crop the active view to a picked rectangle.
+  2 points: opposite corners, following the current crop orientation.
+  4 points: rotated rectangle - points 1-2 set the angle, dashed guides help snap
+  the rest, and the crop box is rotated to match (plan views).
+  Esc cancels; one Undo reverts everything.
+author: Mina Nabil Nakhla
+min_revit_version: 2023

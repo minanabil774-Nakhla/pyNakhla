@@ -1,0 +1,11 @@
+title: "Distribute\nLighting"
+tooltip: |
+  Place lighting fixtures and devices (electrical, fire alarm, data, security,
+  communication, ...) as a rectangle array, x - 2x: x from each edge, 2x between.
+  Select one fixture / device to copy it, or pick a type from the list.
+  Pick two opposite corners, type the angle from the X axis and the counts,
+  and check the preview before placing. Face-based families are hosted on the
+  ceiling above each point (including linked models).
+  Shift+Click for settings. Esc cancels; one Undo reverts everything.
+author: Mina Nabil Nakhla
+min_revit_version: 2023

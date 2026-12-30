@@ -1,0 +1,9 @@
+title: "Flip Work\nPlane"
+tooltip: |
+  Flip the work plane of the selected elements: toggle each one, or set
+  them all flipped / unflipped. Works on any family Revit allows to flip.
+  The insertion point stays where it was.
+  Pinned, grouped and nested elements are skipped and listed.
+  Select first, or pick after clicking. One Undo reverts everything.
+author: Mina Nabil Nakhla
+min_revit_version: 2023

@@ -1,0 +1,8 @@
+title: Select Run
+tooltip: >-
+  Select conduits, cable trays, ducts or their fittings, then click to select
+  their entire physically connected runs, including fittings and in-line duct
+  accessories. With no valid preselection, pick elements and click Finish.
+  Stops at equipment, air terminals and disconnected ends. Includes all
+  connected branches. Does not change the model.
+context: doc-project

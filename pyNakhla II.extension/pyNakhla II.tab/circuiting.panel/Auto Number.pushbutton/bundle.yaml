@@ -1,0 +1,11 @@
+title: "Auto\nNumber"
+tooltip: |
+  Number elements by clicking them: DB-GF1 B, DB-GF2 B, DB-GF3 B.
+  The first element sets the family and type; every click writes the
+  next number. A small floating bar shows the next number, with + and -
+  to skip or go back, Undo last, and Finish.
+  One Ctrl+Z undoes the whole run.
+
+  Shift-Click: settings (prefix, start, step, suffix, parameter...).
+author: Mina Nabil Nakhla
+min_revit_version: 2023

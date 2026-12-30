@@ -1,0 +1,7 @@
+title: "Multi Drag\nTags + Text"
+tooltip: |
+  Move matching grips on selected tags and text notes with orthogonal snapping guides.
+  Choose Text / Tag Head, End, Corner / Elbow, or Head + Corner, then pick base and destination.
+  Multiple leaders are handled together. Unsupported items are reported.
+author: Mina Nabil Nakhla
+min_revit_version: 2023

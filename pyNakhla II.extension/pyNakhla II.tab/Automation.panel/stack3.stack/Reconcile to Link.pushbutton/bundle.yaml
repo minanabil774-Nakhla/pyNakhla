@@ -1,0 +1,9 @@
+title: "Reconcile\nto Link"
+tooltip: |
+  Snap the selected elements to the nearest wall / column face or
+  ceiling / slab soffit in the linked models (choose which, or either).
+  Face-based families are re-created hosted on the linked face (same type,
+  parameters, rotation); other elements are moved onto the face.
+  Select first, or pick after clicking. One Undo reverts everything.
+author: Mina Nabil Nakhla
+min_revit_version: 2023

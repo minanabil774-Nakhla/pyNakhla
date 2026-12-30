@@ -1,0 +1,6 @@
+title: Copy Elements Between Projects
+tooltip: >-
+  First click: capture source model elements and a reference point.
+  Second click in another open project: pick the target point and copy
+  while preserving compatible worksets and instance parameters.
+min_revit_version: 2026

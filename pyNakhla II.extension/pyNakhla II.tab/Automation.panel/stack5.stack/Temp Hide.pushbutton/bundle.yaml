@@ -1,0 +1,11 @@
+title: "Temp\nHide"
+tooltip: |
+  List the elements temporarily hidden (HH) in the open view and show
+  them again one by one, instead of resetting everything with HR.
+  Ticked = visible. Tick or untick, then press Apply (one Undo step).
+  The window stays open and follows the active view.
+  Click again or Esc to close.
+author: Mina Nabil Nakhla
+min_revit_version: 2023
+engine:
+  persistent: true

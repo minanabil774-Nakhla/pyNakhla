@@ -1,0 +1,13 @@
+title: "3D Level\nBox"
+tooltip: |
+  Cut the active 3D view between a lower and a higher level, live.
+  A small panel floats over the view: type the offset from each level or
+  the cut elevation and the section box follows as you type (Enter = now).
+  The - / + buttons make the box smaller / bigger in plan by the typed
+  amount; top and bottom stay.
+  Drag the box or Undo and the numbers follow. Click again or Esc to close.
+  Shift+Click to choose the levels and default offsets.
+author: Mina Nabil Nakhla
+min_revit_version: 2023
+engine:
+  persistent: true

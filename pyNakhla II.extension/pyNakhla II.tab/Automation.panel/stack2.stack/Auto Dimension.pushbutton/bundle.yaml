@@ -1,0 +1,10 @@
+title: "Auto\nDimension"
+tooltip: |
+  Dimension the selected electrical / mechanical families.
+  Plans: each family to the nearest wall face (host or linked), and chains through
+  families on one line closed by walls. Sections: chains and heights above level.
+  You pick which named family reference (e.g. Center (Left/Right) or a named
+  reference plane) the dimensions use.
+  Select families first. Shift+Click for settings. One Undo reverts all.
+author: Mina Nabil Nakhla
+min_revit_version: 2023

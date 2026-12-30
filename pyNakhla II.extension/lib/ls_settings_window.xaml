@@ -1,0 +1,74 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="pyNakhla - Load Schedule Settings" Width="620" Height="720"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResizeWithGrip" FontSize="12">
+  <DockPanel Margin="10">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+      <Button Content="Reset to defaults" Width="120" Margin="0,0,8,0" Click="reset_click"/>
+      <Button Content="Cancel" Width="80" Margin="0,0,8,0" IsCancel="True" Click="cancel_click"/>
+      <Button Content="Save" Width="80" IsDefault="True" Click="save_click"/>
+    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <GroupBox Header="Calculation" Padding="6">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="Default premises (diversity column)" VerticalAlignment="Center"/>
+            <ComboBox Grid.Row="0" Grid.Column="1" x:Name="premises" Margin="2"/>
+            <TextBlock Grid.Row="1" Text="Power factor (cos phi)" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="1" Grid.Column="1" x:Name="pf" Margin="2"/>
+            <TextBlock Grid.Row="2" Text="SMDB / MDB load-after-diversity factor" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="2" Grid.Column="1" x:Name="smdb_factor" Margin="2"/>
+            <TextBlock Grid.Row="3" Text="Cumulative voltage drop limit (%)" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="3" Grid.Column="1" x:Name="vd_limit" Margin="2"/>
+            <TextBlock Grid.Row="4" Text="Default installation method" VerticalAlignment="Center"/>
+            <ComboBox Grid.Row="4" Grid.Column="1" x:Name="install_method" Margin="2"/>
+            <TextBlock Grid.Row="5" Text="Feeder cable type" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="5" Grid.Column="1" x:Name="feeder_cable_type" Margin="2"/>
+            <TextBlock Grid.Row="6" Text="Final circuit cable type" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="6" Grid.Column="1" x:Name="final_cable_type" Margin="2"/>
+            <CheckBox Grid.Row="7" Grid.ColumnSpan="2" x:Name="overwrite_cables" Margin="2,6,2,2"
+                      Content="Overwrite cable sizes typed on circuits (off = keep them, fill blanks only)"/>
+          </Grid>
+        </GroupBox>
+        <GroupBox Header="RCD groups (any number; circuits pick one in RCD_Group, 'None' = no RCD)" Padding="6" Margin="0,8,0,0">
+          <DataGrid x:Name="rcd_grid" AutoGenerateColumns="False" CanUserAddRows="True" CanUserDeleteRows="True" Height="120">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Group name" Binding="{Binding Name}" Width="*"/>
+              <DataGridTextColumn Header="Rating (A)" Binding="{Binding Rating}" Width="100"/>
+              <DataGridTextColumn Header="Sensitivity (mA)" Binding="{Binding mA}" Width="110"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </GroupBox>
+        <GroupBox Header="Load classification  -  diversity type  -  RCD group (exceptions: tick RCD_Manual on a circuit, or Lock its slot)" Padding="6" Margin="0,8,0,0">
+          <DataGrid x:Name="map_grid" AutoGenerateColumns="False" CanUserAddRows="False" Height="220">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Revit load classification" Binding="{Binding LoadClass}" IsReadOnly="True" Width="*"/>
+              <DataGridComboBoxColumn x:Name="divtype_col" Header="Diversity type" SelectedItemBinding="{Binding DivType}" Width="110"/>
+              <DataGridComboBoxColumn x:Name="rcd_col" Header="RCD group" SelectedItemBinding="{Binding RcdGroup}" Width="110"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </GroupBox>
+        <GroupBox Header="Templates to build / export" Padding="6" Margin="0,8,0,0">
+          <WrapPanel>
+            <CheckBox x:Name="t_mdb" Content="MDB" Margin="4"/>
+            <CheckBox x:Name="t_busbar" Content="BUSBAR" Margin="4"/>
+            <CheckBox x:Name="t_smdb" Content="SMDB" Margin="4"/>
+            <CheckBox x:Name="t_fdb" Content="FDB-3PH" Margin="4"/>
+          </WrapPanel>
+        </GroupBox>
+        <GroupBox Header="Excel export" Padding="6" Margin="0,8,0,0">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition/><ColumnDefinition Width="30"/></Grid.ColumnDefinitions>
+            <TextBlock Text="Template (.xlsx)" VerticalAlignment="Center"/>
+            <TextBox Grid.Column="1" x:Name="excel_template" Margin="2" ToolTip="Empty = the template shipped with pyNakhla"/>
+            <Button Grid.Column="2" Content="..." Margin="2" Click="browse_template"/>
+          </Grid>
+        </GroupBox>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

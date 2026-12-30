@@ -1,0 +1,10 @@
+title: "Schedule\nLevel"
+tooltip: |
+  Set the reference level AND the Schedule Level of the selected elements
+  to the nearest level at or below each element. The offset is recalculated
+  so nothing moves. Works on MEP runs, fittings, families, walls, floors,
+  ceilings, roofs and columns.
+  Select first, or pick after clicking. One Undo reverts everything.
+  Shift-click: choose levels to skip (they are never assigned).
+author: Mina Nabil Nakhla
+min_revit_version: 2023

@@ -1,0 +1,11 @@
+# Local data
+/Data/
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyc.*
+
+# Per-user tool settings, written next to the script at run time
+removed_panels.json
+auto_number.json

@@ -1,0 +1,21 @@
+title: "SLD\nManager"
+tooltip: |
+  Single line diagram of the electrical panels in the model.
+  Shows what feeds what, with loads, ratings, cables and free ways.
+  Drag a panel onto another one to change its source, then Apply:
+  one Ctrl+Z undoes it. Panels in linked models are read-only.
+
+  Remove takes panels out of the SLD without changing the model;
+  Restore brings them back.
+
+  Style changes the look: tree, busbar, left to right, riser or compact.
+
+  Draw in Revit makes or updates a drafting view with your own symbols.
+
+  PDF exports the SLD on A4 to A0 or at actual size.
+
+  Shift-Click: settings (one PDF page per main source) and the self-test.
+author: Mina Nabil Nakhla
+min_revit_version: 2023
+engine:
+  persistent: true

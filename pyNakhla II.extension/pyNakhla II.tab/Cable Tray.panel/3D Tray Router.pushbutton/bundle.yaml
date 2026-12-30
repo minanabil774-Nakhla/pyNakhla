@@ -1,0 +1,12 @@
+title: "3D Tray\nRouter"
+tooltip: |
+  Route cable trays in 3D.
+  Pick points in a 3D view or plan, or type segments as
+  length + plan angle + rise. Bends are added from the tray
+  type's fittings. The panel stays open beside Revit.
+  Every action is one Undo; a bend Revit cannot build is left
+  as a clean gap and listed in the report.
+author: Mina Nabil Nakhla
+min_revit_version: 2023
+engine:
+  persistent: true

@@ -1,0 +1,21 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="pyNakhla - Draw the SLD in Revit" Width="560" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize"
+        Background="#FF1B2129" Foreground="#FFE7ECF2" FontFamily="Segoe UI" FontSize="12.5"
+        UseLayoutRounding="True">
+    <Window.Resources>
+        <!--STYLES-->
+    </Window.Resources>
+    <StackPanel Margin="14">
+        <TextBlock x:Name="info_tb" Style="{StaticResource Hint}" Margin="0,0,0,10"/>
+        <StackPanel x:Name="rows"/>
+        <TextBlock Style="{StaticResource Hint}" Margin="0,8,0,0"
+                   Text="Lists the detail components and generic annotations loaded in this model. Drawing again updates the same view and keeps anything you added to it."/>
+        <DockPanel Margin="0,14,0,0" LastChildFill="False">
+            <Button x:Name="draw_btn" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Draw" IsDefault="True" Margin="0"/>
+            <Button x:Name="cancel_btn" DockPanel.Dock="Right" Content="Cancel" IsCancel="True"/>
+            <TextBlock x:Name="error_tb" Foreground="#FFFFC857" VerticalAlignment="Center"/>
+        </DockPanel>
+    </StackPanel>
+</Window>

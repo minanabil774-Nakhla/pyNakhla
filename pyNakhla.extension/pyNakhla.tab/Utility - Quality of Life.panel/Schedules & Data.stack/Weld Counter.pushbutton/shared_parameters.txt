@@ -1,0 +1,9 @@
+# This is a Revit shared parameter file.
+# Do not edit manually.
+*META	VERSION	MINVERSION
+META	2	1
+*GROUP	ID	NAME
+GROUP	1	MyTools
+*PARAM	GUID	NAME	DATATYPE	DATACATEGORY	GROUP	VISIBLE	DESCRIPTION	USERMODIFIABLE	HIDEWHENNOVALUE
+PARAM	b3f29b50-5442-4f46-8f3e-d78cc2b75bb5	Joint Weld Count	INTEGER		1	1	Total connection and stock-length welds assigned to this pipe.	1	0
+

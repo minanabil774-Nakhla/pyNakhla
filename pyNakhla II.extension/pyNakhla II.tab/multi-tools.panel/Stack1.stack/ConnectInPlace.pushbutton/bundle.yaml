@@ -1,0 +1,8 @@
+title: "Connect\nIn Place"
+tooltip: |
+  Connect selected compatible open MEP end connectors.
+  Choose 1 mm or 2.5 mm.
+  Rejects movement, resizing, and automatic fitting creation.
+  Only selected elements are candidates. Ambiguous pairs are skipped.
+context: doc-project
+min_revit_version: 2023

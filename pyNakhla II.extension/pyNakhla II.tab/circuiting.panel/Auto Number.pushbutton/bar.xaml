@@ -1,0 +1,43 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="pyNakhla - Auto Number" Width="560" SizeToContent="Height"
+        WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" ShowActivated="False" WindowStartupLocation="Manual"
+        Foreground="#FFE7ECF2" FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True">
+    <Window.Resources>
+        <!--STYLES-->
+        <Style x:Key="Step" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Width" Value="38"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+    </Window.Resources>
+    <Border x:Name="body" Background="{StaticResource Bg}" BorderBrush="{StaticResource Accent}" BorderThickness="1"
+            CornerRadius="8" Padding="14,10" Cursor="SizeAll">
+        <StackPanel>
+            <DockPanel>
+                <Button x:Name="finish_btn" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Finish"
+                        Focusable="False" Padding="14,6" Margin="0" ToolTip="End the numbering (or press Esc)"/>
+                <Button x:Name="undo_btn" DockPanel.Dock="Right" Content="Undo last" Focusable="False" Padding="10,6"
+                        ToolTip="Put back the old value of the last element"/>
+                <Button x:Name="plus_btn" DockPanel.Dock="Right" Style="{StaticResource Step}" Content="+" Focusable="False"
+                        Margin="0,0,14,0" ToolTip="Skip this number"/>
+                <TextBlock x:Name="number_tb" DockPanel.Dock="Right" MinWidth="46" TextAlignment="Center" FontSize="18"
+                           FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <Button x:Name="minus_btn" DockPanel.Dock="Right" Style="{StaticResource Step}" Content="&#x2212;" Focusable="False"
+                        ToolTip="Go back to the previous free number"/>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                    <TextBlock Text="Next" Foreground="{StaticResource Muted}" FontSize="11"/>
+                    <TextBlock x:Name="next_tb" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource Accent}"
+                               TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </DockPanel>
+            <TextBlock x:Name="message_tb" Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="target_tb" Margin="0,2,0,0" Foreground="{StaticResource Muted}" FontSize="12"
+                       TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+    </Border>
+</Window>
