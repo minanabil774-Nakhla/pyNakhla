@@ -1,8 +1,0 @@
-title: "Interference\nCheck"
-tooltip: |
-  Check whether the selected elements (e.g. unhosted electrical fixtures)
-  sit on a wall in a linked architectural model.
-  Uses each element's insertion point (back face) and reports
-  Touching / Inside wall / No contact with the gap in mm and the nearest wall.
-context: doc-project
-min_revit_version: 2023
