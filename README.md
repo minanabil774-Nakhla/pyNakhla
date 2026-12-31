@@ -1,13 +1,13 @@
 # pyNakhla Revit Add-in
 
-pyRevit tools for electrical and MEP work in Autodesk Revit: conduit and cable tray runs, view and sheet duplication, linked models, find and replace, annotation, panels and load schedules.
+pyRevit tools for electrical and MEP work in Autodesk Revit: conduit and cable tray runs, view and sheet duplication, linked models, find and replace and annotation.
 
 The repository holds two pyRevit extensions. Each adds its own ribbon tab:
 
 | Extension | Tab | Main use |
 |---|---|---|
 | `pyNakhla I.extension` | pyNakhla I | Duplication, linked elements, run parameters, find and replace, alignment |
-| `pyNakhla II.extension` | pyNakhla II | Selection and MEP editing, annotation and view automation, circuiting and load schedules |
+| `pyNakhla II.extension` | pyNakhla II | Selection and MEP editing, annotation and view automation |
 
 All tools at a glance: [mind map](pynakhla_mind_map.png) ([SVG version](pynakhla_mind_map.svg)).
 
@@ -29,7 +29,6 @@ All tools at a glance: [mind map](pynakhla_mind_map.png) ([SVG version](pynakhla
   - [1. Developer Info Panel](#1-developer-info-panel-1)
   - [2. multi-tools Panel](#2-multi-tools-panel)
   - [3. Automation Panel](#3-automation-panel)
-  - [4. circuiting Panel](#4-circuiting-panel)
 - [Shift-Click options](#shift-click-options)
 
 ---
@@ -37,8 +36,7 @@ All tools at a glance: [mind map](pynakhla_mind_map.png) ([SVG version](pynakhla
 ## Requirements
 
 - Autodesk Revit with [pyRevit](https://github.com/pyrevitlabs/pyRevit) installed.
-- Revit 2023 or newer for most tools. Exception:
-  - **Load Schedule Manager** works on Revit 2024, 2025 and 2026; other versions are untested. Its Excel export needs pyRevit's CPython engine.
+- Revit 2023 or newer.
 
 ## Install and update
 
@@ -468,48 +466,6 @@ The same **Mina Nabil** contact button as on the pyNakhla I tab.
 
 ---
 
-## 4. circuiting Panel
-
-#### Auto Number
-* **Folder**: `Auto Number.pushbutton`
-* **Function**: Numbers elements in the order you click them, e.g. `DB-GF1 B`, `DB-GF2 B`, `DB-GF3 B`.
-* **Workflow**:
-  1. **Shift-Click** to set the prefix, start, step, suffix and parameter.
-  2. Click **Auto Number**, then click the first element. It sets the family and type.
-  3. Click the other elements in order. Use **+** to skip a number, **-** to go back and **Undo last** to take back a click.
-  4. Press Esc or **Finish**.
-
-#### Power to Panel
-* **Folder**: `Power to Panel.pushbutton`
-* **Function**: Connects fixtures and equipment to electrical panels. It suggests the closest suitable panel, same level first.
-* **Workflow**:
-  1. Select fixtures or equipment and click **Power to Panel**.
-  2. Check the **New panel** of each row. You can also group, split, remove from circuit or disconnect.
-  3. Click **Apply**. **Shift-Click** the button to choose panels to hide from the lists.
-
-#### Load Schedule Manager
-* **Folder**: `Load Schedule Manager.pushbutton`
-* **Function**: Builds electrical load schedules: arranges circuits, calculates loads, diversity, cables and voltage drop, checks them against the Abu Dhabi (DoE) Electricity Wiring Regulations 2020, and exports to Excel. It supports the design and does not replace the engineer's review.
-* **Workflow**:
-  1. Save the model and close all open panel schedules.
-  2. In **Settings**, choose the template set and premises. In **Boards**, tick the boards.
-  3. In **Run**, click **Full run**, then **Run**.
-  4. Read **Checks**, and use **Rebalance** if the phase balance fails.
-  5. Click **Export Excel**.
-* **More**: see the full guide, `circuiting.panel/README.md`.
-
-#### SLD Manager
-* **Folder**: `SLD Manager.pushbutton`
-* **Function**: Shows a single line diagram of the panels in the model with loads, ratings, cables and free ways, and lets you reconnect them. Panels in linked models are read-only.
-* **Workflow**:
-  1. Click **SLD Manager**.
-  2. Drag a panel onto its new source, check the list of changes and click **Apply**.
-  3. *(Optional)* Remove panels from the diagram (the model does not change) or choose another style.
-  4. **Draw in Revit** makes or updates a drafting view. **PDF** exports the diagram.
-  5. **Shift-Click** for settings and the self-test.
-
----
-
 ## Shift-Click options
 
 Hold Shift while clicking these buttons:
@@ -527,12 +483,7 @@ Hold Shift while clicking these buttons:
 | pyNakhla II | Schedule Level | Levels to skip |
 | pyNakhla II | DWG Layer Color | Reuse the last colour and choice |
 | pyNakhla II | 3D Level Box | Levels and default offsets |
-| pyNakhla II | Auto Number | Settings |
-| pyNakhla II | Power to Panel | Panels to hide |
-| pyNakhla II | SLD Manager | Settings and self-test |
 
 ## License
 
 MIT License, see [LICENSE](LICENSE). Copyright (c) 2026 Mina Nabil Nakhla.
-
-The bundled libraries keep their own licences: [openpyxl](pyNakhla%20II.extension/lib/openpyxl/LICENCE.rst) and [et_xmlfile](pyNakhla%20II.extension/lib/et_xmlfile/LICENCE.rst).
